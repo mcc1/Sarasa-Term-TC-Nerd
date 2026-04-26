@@ -1,0 +1,26 @@
+# Build inputs
+downloads/
+sarasa/
+sarasa-extract/
+fp-extract/
+
+# Build outputs
+sarasa-nerd/
+
+# Unzipped FontPatcher contents
+src/
+bin/
+/glyphnames.json
+/font-patcher
+/otf2otc.py
+
+# But keep the canonical patched copies
+!scripts/font-patcher
+!scripts/otf2otc.py
+
+# Misc
+*.7z
+*.zip
+*.ttc
+*.tar.gz
+__pycache__/

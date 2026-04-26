@@ -1,0 +1,34 @@
+#!/bin/bash -xeu
+
+root_dir="$(pwd)"
+sarasa_dir="sarasa"
+sarasa_nerd_dir="sarasa-nerd"
+mkdir -p $sarasa_nerd_dir
+cd $sarasa_nerd_dir
+
+for item in ../"$sarasa_dir"/*; do
+  if [ -f "$item" ]; then
+    extension="${item##*.}"
+    if [ "$extension" == "ttf" ]; then
+      echo "processing " "$item"
+      ../font-patcher --quiet --adjust-line-height --complete --careful "$item"
+    fi
+  fi
+done
+
+cd "$root_dir"
+echo "list generated ttf"
+ls $sarasa_nerd_dir/*.ttf
+
+echo "generating ttc from ttf"
+python otf2otc.py -o $sarasa_nerd_dir/SarasaTermTCNerd.ttc $sarasa_nerd_dir/SarasaTermTCNerd-*.ttf
+cd "$sarasa_nerd_dir"
+echo "creating tarball of ttf files"
+COPYFILE_DISABLE=1 tar -czvf SarasaTermTCNerd.ttf.tar.gz SarasaTermTCNerd-*.ttf
+echo "creating tarball of ttc files"
+COPYFILE_DISABLE=1 tar -czvf SarasaTermTCNerd.ttc.tar.gz SarasaTermTCNerd.ttc
+echo "creating 7zip of ttc files"
+7zr a -mx9 SarasaTermTCNerd.ttc.7z SarasaTermTCNerd.ttc
+echo "creating 7zip of ttf files"
+7zr a -mx9 SarasaTermTCNerd.ttf.7z SarasaTermTCNerd-*.ttf
+cd "$root_dir"
